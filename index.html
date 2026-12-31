@@ -449,20 +449,30 @@ class Component extends DCLogic {
     };
     ['touchstart', 'touchend'].forEach((n) => document.addEventListener(n, this.finger, { passive: true }));
     this.layout();
+    // Safari can get here before the styles do: measure again until the header holds still
+    let tries = 0, last = '';
+    this.settle = setInterval(() => {
+      if (this.r.root) this.bars();
+      const size = this.full + '/' + this.thin, still = size === last && this.full > this.thin;
+      if (size !== last) this.layout();
+      last = size;
+      if ((still && document.readyState === 'complete' && ++tries > 4) || performance.now() - this.t0 > 15000) clearInterval(this.settle);
+    }, 150);
   }
   // the header's full and shrunken heights at this width
   bars() {
     const root = this.r.root, head = root.querySelector('header'), was = root.style.getPropertyValue('--p');
-    if (!head || !head.offsetHeight) return;
-    root.style.setProperty('--p', 0); this.full = head.offsetHeight;
-    root.style.setProperty('--p', 1); this.thin = head.offsetHeight;
+    if (!head) return;
+    root.style.setProperty('--p', 0); const full = head.offsetHeight;
+    root.style.setProperty('--p', 1); const thin = head.offsetHeight;
     root.style.setProperty('--p', was || 0);
+    if (full) { this.full = full; this.thin = thin; }
   }
   // the header shrinks with the first stretch of scrolling and grows back at the top; canvas frames keep it whole
   slim() {
     const root = this.r.root;
     if (!root || !this.full) return;
-    const x = window.innerHeight >= 1600 ? 0 : Math.min(1, Math.max(0, -root.getBoundingClientRect().top / ((this.full - this.thin) * 1.6))), p = +(x * x * (3 - 2 * x)).toFixed(4);
+    const x = window.innerHeight >= 1600 || !(this.full > this.thin) ? 0 : Math.min(1, Math.max(0, -root.getBoundingClientRect().top / ((this.full - this.thin) * 1.6))), p = +(x * x * (3 - 2 * x)).toFixed(4);
     if (p === this.shrunk) return;
     this.shrunk = p;
     root.style.setProperty('--p', p); root.style.setProperty('--q', this.live ? p : 0);
@@ -503,7 +513,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     this.gone = true;
-    clearInterval(this.beat);
+    clearInterval(this.beat); clearInterval(this.settle);
     if (this.eye) this.eye.disconnect();
     cancelAnimationFrame(this.raf);
     document.removeEventListener('scroll', this.kick, { capture: true });
