@@ -108,8 +108,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 @container (max-width:860px){.dpic{min-height:0 !important;aspect-ratio:16/15}.dpic::after{content:'';position:absolute;left:0;right:0;pointer-events:none}.dpicup,.dpicdown{margin-top:-36px}.dpicup{order:0 !important}.dwtxt{justify-self:start !important}.dpicup::after{top:-1px;height:8%;background:linear-gradient(to bottom,var(--bg),transparent)}.dpicdown::after{top:-1px;height:46%;background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 92%,transparent) 14%,color-mix(in srgb,var(--bg) 70%,transparent) 34%,color-mix(in srgb,var(--bg) 38%,transparent) 58%,color-mix(in srgb,var(--bg) 12%,transparent) 80%,transparent 100%)}.dhalf,.dpick{grid-template-columns:minmax(0,1fr) !important}.s2,.s3{grid-column:span 3}.dgrid>:last-child:nth-child(odd){grid-column:span 6}.drow{grid-template-columns:minmax(0,1fr) !important;justify-items:start}.drow>button{justify-self:start}.dlist{flex-direction:row !important;overflow-x:auto;gap:8px;margin:0 -16px;padding:4px 16px 10px}.dlist>*{border-radius:10px}}
 @container (max-width:600px){.dshell{--e:6px;--h:100px;--s:30px;--c:38px;--m:430px;--l:112px;--t:8px;--g:12px;--k:4px}
 .bprow{row-gap:8px !important}.bpmsg{padding-bottom:10px !important}.bpacts{width:100%;flex-wrap:nowrap !important;gap:10px !important}.bpacts>a{flex:1 1 auto;padding-left:12px !important;padding-right:12px !important;font-size:18px !important;white-space:nowrap}.bpacts>.dyt{font-size:16px !important;line-height:1.15;gap:9px !important;text-align:left}.dyt svg{flex:none;width:31px;height:22px}.dytb{display:block}.bpline{font-size:17px !important;font-weight:500 !important;line-height:1.35;text-wrap:balance}.bpmsg{padding-left:16px !important;padding-right:16px !important;gap:18px !important}.bpshade{background:linear-gradient(to top,rgba(8,8,9,.96) 0%,rgba(8,8,9,.84) 44%,rgba(8,8,9,0) 74%) !important}.dseven{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}.dseven a{min-height:52px !important}.dseven [data-k=trial]{grid-column:span 2}.s2,.s3{grid-column:span 3;min-height:210px !important}.dgrid{gap:10px !important}.dgrid p{display:none}.dlongw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.dgrid h3{font-size:27px !important}.dgrid h3+p+a{font-size:16px}.dgrid article>div:last-child{padding:60px 12px 14px !important}.dgrid .dexpi{transform:scale(.8);transform-origin:100% 0}.dgrid .dexp:hover .dexpi{transform:scale(.8)}
-.dbook{display:block;position:sticky;bottom:0;z-index:15;box-sizing:border-box;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#000000;border-top:1px solid #2E2E33;transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility .22s}.dbook.up{transform:none;visibility:visible}}
-@media (prefers-reduced-motion:reduce){.dbook{transition:none}}
+.dbook{display:block;position:sticky;bottom:0;z-index:15;height:0;pointer-events:none}.dbook button{position:absolute;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:46px;padding:8px 18px;border:2px solid #FFFFFF;border-radius:24px;background:#131315;color:#FFFFFF;font:700 17px/1.2 Barlow,sans-serif;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .2s,visibility .2s}.dbook.up button{pointer-events:auto;opacity:1;visibility:visible;transform:none}}
+@media (prefers-reduced-motion:reduce){.dbook button{transition:none}}
 @container (max-width:600px){.bpmsg{padding-bottom:36px !important}}
 @container (max-width:700px){.dswap{left:0 !important;bottom:38% !important}.dswap::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:45%;background:linear-gradient(transparent,#0B0B0C 92%)}.dswa{object-position:64% 0% !important}.dswt{padding:7px 12px !important;gap:8px !important}.dswn{font-size:28px !important}}
 @container (max-width:380px){.dhead{gap:8px !important}.dshell{--l:108px;--t:4px;--g:12px}}
@@ -452,7 +452,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <p style="margin: 0; border-top: 1px solid #3A3A40; padding-top: 22px; font-size: 15px; color: #B4B4BA">Website concept by Timothy Ivever, UI/UX designer, Hamilton. Not the live Body Pro Gym website.</p>
 </div>
 </footer>
-<div class="dbook"><button type="button" onClick="{{goTrial}}" style="border-radius: 10px; box-sizing: border-box; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 10px 26px; border: 0; font: 700 19px/1.2 Barlow, sans-serif; text-decoration: none; cursor: pointer; width: 100%; min-height: 50px; background: #E8101F; color: #FFFFFF; font-size: 19px">Book a free trial</button></div>
+<div class="dbook"><button type="button" onClick="{{goTrial}}" aria-label="Book a free trial">Free trial</button></div>
 </div>
 <sc-if value="{{is_tour}}" hint-placeholder-val="{{ false }}"><div data-tour-host><dc-import name="TourD" at="{{tourAt}}" hint-size="100%,900px"></dc-import></div></sc-if>
 <dialog class="{{boxClass}}" ref="{{set_box}}" aria-labelledby="nboxh"><div style="position: relative; font: 500 18px/1.5 Barlow, sans-serif">
@@ -629,9 +629,20 @@ class Component extends DCLogic {
   dock() {
     const root = this.r.root, bar = root && root.querySelector('.dbook');
     if (!bar) return;
-    const head = root.querySelector('header').offsetHeight, seen = (el) => { if (!el) return false; const b = el.getBoundingClientRect(); return b.height > 0 && b.bottom > head + 10 && b.top < window.innerHeight - 60; };
-    const hero = root.querySelector('main section'), h = hero && hero.getBoundingClientRect(), past = !!h && Math.min(h.bottom, h.top + window.innerHeight) <= head;
-    bar.classList.toggle('up', past && !['trial', 'tour'].includes(this.state.page) && !seen(root.querySelector('[data-try] button')) && !seen(root.querySelector('[data-load]')));
+    // a small button that comes back when you scroll up, and gives way to any other main button on screen
+    const view = this.scroller(), y = view.scrollTop, moved = y - (this.dockY === undefined ? y : this.dockY);
+    if (this.dockPage !== this.state.page) { this.dockPage = this.state.page; this.dockBack = false; this.dockY = y; }
+    else if (Math.abs(moved) > 10) { this.dockBack = moved < 0; this.dockY = y; } else if (this.dockY === undefined) this.dockY = y;
+    const head = root.querySelector('header').offsetHeight, H = window.innerHeight, W = root.clientWidth;
+    const hero = root.querySelector('main section'), h = hero && hero.getBoundingClientRect(), past = !!h && Math.min(h.bottom, h.top + H) <= head;
+    const busy = () => [...root.querySelectorAll('main button, main a, main input, main textarea, main select, main [data-load], main [data-try], footer a')].some((el) => {
+      const b = el.getBoundingClientRect(); if (!b.height || b.bottom < head + 10 || b.top > H - 10) return false;
+      if (el.matches('[data-load], [data-try]')) return true;
+      if (b.height > 150) return false;
+      if (b.bottom > H - 80 && b.right > W - 160) return true;
+      return el.tagName === 'BUTTON' && b.height >= 50 && b.height <= 84 && b.width >= 120;
+    });
+    bar.classList.toggle('up', this.dockBack && past && !['trial', 'tour'].includes(this.state.page) && !busy());
   }
   // the figures wait at the start of their roll, then turn once when they come into view
   figures() {
